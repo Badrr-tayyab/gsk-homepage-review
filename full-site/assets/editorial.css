@@ -27,10 +27,8 @@ body[data-page="story.html"] .mast-photo img { aspect-ratio: 5 / 4; object-posit
 .rotating-videos .voice-loop { direction:ltr; }
 .rotating-videos .voice-window:focus-within .voice-loop { animation:none; transform:none; }
 .rotating-videos .voice-window:focus-within .voice-group[aria-hidden] { display:none; }
-.rotating-videos .voice-window:hover .voice-loop, .motion-paused .voice-loop { animation-play-state:paused !important; }
-.rotating-videos .motion-toggle { white-space:nowrap; }
+.rotating-videos .voice-window:hover .voice-loop { animation-play-state:paused; }
 body[data-page="updates.html"] .rotating-videos { padding-top:0; }
-body[data-page="updates.html"] .rotating-videos .voices-head { justify-content:flex-end; }
 .pdf-page > img { display:block; aspect-ratio:var(--page-ratio,16/9); }
 .gsk-atlas .atlas-board { position:relative; }
 .gsk-atlas { scroll-margin-top:96px; }
@@ -75,5 +73,4 @@ body[data-page="updates.html"] .rotating-videos .voices-head { justify-content:f
 }
 @media (prefers-reduced-motion: reduce) {
     .rotating-videos .voice-loop:has(.voice-group + .voice-group) { animation:none; }
-    .rotating-videos .motion-toggle { display:none; }
 }
