@@ -6,18 +6,6 @@
     const placement = link.matches('.gift-cta') ? 'donation_panel' : link.matches('.nav-donate,.mobile-donate') ? 'header' : 'closing';
     window.gtag('event', 'gsk_donate_click', { placement });
   }, { capture: true });
-  const rail = document.querySelector('.voices .voice-window');
-  if (rail) {
-    rail.tabIndex = 0;
-    const move = (direction) => {
-      const card = rail.querySelector('.voice-card');
-      if (!card) return;
-      const rtl = getComputedStyle(rail).direction === 'rtl';
-      rail.scrollBy({ left: direction * (rtl ? -1 : 1) * (card.getBoundingClientRect().width + 14), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    };
-    document.querySelector('[data-voice-back]')?.addEventListener('click', () => move(-1));
-    document.querySelector('[data-voice-next]')?.addEventListener('click', () => move(1));
-  }
   document.querySelectorAll('[data-notice-id]').forEach(notice => {
     const key = 'gsk-notice-' + notice.dataset.noticeId;
     try { if (sessionStorage.getItem(key)) notice.remove(); } catch {}
@@ -69,7 +57,7 @@
     history.replaceState(null, '', url);
     dialog.scrollTop = 0;
     try {
-      const album = config.albums ? config.albums.find(item => item.id === id) : await api('albums/' + id);
+      const album = [...(config.albums || []), ...(config.sampleAlbums || [])].find(item => item.id === id) || await api('albums/' + id);
       target.replaceChildren(text('h2', album.title), text('time', album.date));
       const description = document.createElement('div');
       description.className = 'update-description';
@@ -90,7 +78,7 @@
         gallery.append(figure);
       }
       target.append(gallery);
-      if (!config.albums) api('albums/' + id + '/view', { method: 'POST' }).catch(() => {});
+      if (!config.albums && !(config.sampleAlbums || []).some(sample => sample.id === id)) api('albums/' + id + '/view', { method: 'POST' }).catch(() => {});
     } catch (error) { target.replaceChildren(text('p', error.message)); }
   };
   const load = async (reset = false) => {
@@ -109,6 +97,10 @@
         data = { items: sorted.slice((page - 1) * 18, page * 18), more: sorted.length > page * 18 };
       } else data = await api('albums?sort=' + sort + '&page=' + page);
       if (serial !== requestSerial) return;
+      if (page === 1 && !data.items.length && config.sampleAlbums?.length) {
+        data.items = [...config.sampleAlbums];
+        if (sort === 'oldest') data.items.reverse();
+      }
       for (const album of data.items.filter(item => item.cover)) {
         const card = document.createElement('button');
         card.type = 'button';
@@ -158,21 +150,5 @@
     const paused = document.querySelector('.daily-videos').classList.toggle('paused');
     event.currentTarget.textContent = paused ? 'Play videos' : 'Pause videos';
   });
-  document.querySelectorAll('[data-location]').forEach(button => button.addEventListener('click', () => {
-    const data = JSON.parse(button.dataset.location);
-    const detail = document.querySelector('.atlas-detail');
-    document.querySelectorAll('[data-location]').forEach(pin => pin.setAttribute('aria-pressed', String(pin.dataset.locationId === button.dataset.locationId)));
-    const exit = text('button', 'Close ×');
-    exit.type = 'button';
-    exit.addEventListener('click', () => {
-      detail.hidden = true;
-      document.querySelectorAll('[data-location]').forEach(pin => pin.setAttribute('aria-pressed', 'false'));
-      button.focus({ preventScroll: true });
-    });
-    const body = document.createElement('div');
-    body.innerHTML = data.description;
-    detail.replaceChildren(exit, text('h3', data.title), text('p', data.area), body);
-    if (data.figure && data.label && data.period) detail.append(text('p', data.figure + ' ' + data.label + ' · ' + data.period));
-    detail.hidden = false;
-  }));
+
 })();

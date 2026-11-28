@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445" fill="none">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0h30" stroke="#8eaa98" stroke-opacity=".16"/></pattern>
+    <pattern id="fields" width="9" height="9" patternTransform="rotate(46)" patternUnits="userSpaceOnUse"><path d="M0 0v9" stroke="#a9bd96" stroke-opacity=".27"/></pattern>
+    <path id="coast" d="M142 345c104-31 161-66 212-100 64-40 125-82 194-114 63-29 116-50 167-65l89-27 33 14 38 38-15 19 18 18-35 24-45 12-27 22-46 15-38 24-74 24-39 27-60 14-39 22-56 14-33 21-52 12-40 16-44 7-46 4-42-7-29 9z"/>
+  </defs>
+  <rect width="1000" height="445" fill="#132e27"/>
+  <rect width="1000" height="445" fill="url(#grid)"/>
+  <g stroke="#8eaa98" stroke-opacity=".23">
+    <path d="M-10 167Q175 150 399 2M-10 191Q181 175 483 2M-10 219Q198 201 576 2M-10 247Q207 222 659 2M-10 278Q231 240 750 2M-10 310Q258 263 846 2"/>
+  </g>
+  <use href="#coast" fill="#365947" stroke="#89a88a" stroke-width="1.5"/>
+  <use href="#coast" fill="url(#fields)"/>
+  <path d="M674 84q5 58 77 111M423 208q29 53 69 84" stroke="#a2b499" stroke-opacity=".65" stroke-dasharray="4 5"/>
+  <g fill="#aebca8" font-family="Georgia,serif">
+    <text x="125" y="137" transform="rotate(-24 125 137)" font-style="italic" font-size="24">Mediterranean Sea</text>
+    <text x="749" y="89" font-size="11" letter-spacing="2">NORTH</text>
+    <text x="602" y="232" font-size="11" letter-spacing="2">CENTRAL</text>
+    <text x="302" y="378" font-size="11" letter-spacing="2">SOUTH</text>
+  </g>
+</svg>
